@@ -1,0 +1,1 @@
+[20-Mar-2025 10:08:05 UTC] PHP Fatal error:  Cannot redeclare Dashboard::dashboard() in /home/ankita/public_html/application/controllers/Dashboard.php on line 114
