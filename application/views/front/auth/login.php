@@ -1,10 +1,22 @@
 <?php
-
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
+if($auth_type === 'login') {
 echo '<link rel="stylesheet" href="'.base_url().'resources/front/css/auth.css">';
+
+// Success Message
+if($this->session->flashdata('success'))
+{
+    echo '<p style="color:green;text-align:center;font-weight:bold;">'
+    .$this->session->flashdata('success').
+    '</p>';
+}
+
+// Error Message
+if($this->session->flashdata('error'))
+{
+    echo '<p style="color:red;text-align:center;font-weight:bold;">'
+    .$this->session->flashdata('error').
+    '</p>';
+}
 
 echo '<div class="auth-container">'
 
@@ -14,9 +26,9 @@ echo '<div class="auth-container">'
 
         .'<p>Don\'t have an account?</p>'
 
-        . '<a href="'.base_url().'index.php/auth/register" class="switch-btn">
-Sign Up
-</a>'
+        .'<a href="'.base_url().'index.php/home/register" class="switch-btn">
+        Sign Up
+        </a>'
 
     .'</div>'
 
@@ -24,11 +36,11 @@ Sign Up
 
         .'<h1>Login</h1>'
 
-        .'<form method="post" action="">'
+        .'<form method="post" action="'.base_url().'index.php/home/login_user">'
 
-            .'<input type="text" name="username" placeholder="Username">'
+            .'<input type="email" name="email" placeholder="Email" required>'
 
-            .'<input type="password" name="password" placeholder="Password">'
+            .'<input type="password" name="password" placeholder="Password" required>'
 
             .'<a href="#" class="forgot">Forgot Password?</a>'
 
@@ -39,3 +51,4 @@ Sign Up
     .'</div>'
 
 .'</div>';
+}

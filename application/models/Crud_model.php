@@ -49,4 +49,150 @@ public function fetch_products($limit, $start)
 
     return array();
 }
+
+public function insert_user($data)
+    {
+        return $this->db->insert('users', $data);
+    }
+
+    // Check if email already exists
+    public function get_user_by_email($email)
+    {
+        return $this->db->get_where('users', array(
+            'email' => $email
+        ))->row();
+    }
+
+    public function verify_otp($email, $otp)
+    {
+        return $this->db->get_where('users', array(
+            'email' => $email,
+            'otp' => $otp
+        ))->row();
+    }
+
+    public function update_otp_status($email)
+    {
+        $this->db->where('email', $email);
+
+        return $this->db->update('users', array(
+            'otp_status' => 1
+        ));
+    }
+    
+/*-----------WISHLIST-----------*/
+
+    public function add_to_wishlist($data)
+    {
+        return $this->db->insert('wishlist',$data);
+    }
+
+    public function check_wishlist($user_id,$product_id)
+    {
+        return $this->db
+                ->where('user_id',$user_id)
+                ->where('product_id',$product_id)
+                ->get('wishlist')
+                ->row();
+    }
+
+    public function get_wishlist($user_id)
+{
+    $this->db->select('
+        wishlist.id as wishlist_id,
+        wishlist.user_id,
+        wishlist.product_id,
+        raw_products.*
+    ');
+
+    $this->db->from('wishlist');
+
+    $this->db->join('raw_products','raw_products.id = wishlist.product_id');
+
+    $this->db->where('wishlist.user_id',$user_id);
+
+    return $this->db->get()->result();
+}
+
+public function remove_wishlist($id)
+{
+    $this->db->where('id', $id);
+    return $this->db->delete('wishlist');
+}
+
+/*-----------CART-----------*/
+
+public function add_to_cart($data)
+{
+    return $this->db->insert('cart',$data);
+}
+
+public function check_cart($user_id,$product_id)
+{
+    return $this->db
+            ->where('user_id',$user_id)
+            ->where('product_id',$product_id)
+            ->get('cart')
+            ->row();
+}
+
+public function get_cart($user_id)
+{
+    $this->db->select('
+        cart.id as cart_id,
+        cart.user_id,
+        cart.product_id,
+        cart.quantity,
+        raw_products.*
+    ');
+
+    $this->db->from('cart');
+
+    $this->db->join('raw_products','raw_products.id = cart.product_id');
+
+    $this->db->where('cart.user_id',$user_id);
+
+    return $this->db->get()->result();
+}
+
+public function remove_cart($id)
+{
+    $this->db->where('id',$id);
+    return $this->db->delete('cart');
+    
+}
+
+public function get_single_cart($cart_id){
+    return $this->db->
+            where('id',$cart_id)
+            ->get('cart')
+            ->row();
+}
+
+public function update_cart_quantity($cart_id,$quantity){
+    $this->db->where('id',$cart_id);
+    return $this->db->update('cart',array(
+        'quantity' => $quantity
+    ));
+}
+
+public function get_user_address($user_id){
+    return $this->db->
+            where('id',$user_id)
+            ->get('users')
+            ->row();
+}
+
+public function update_profile($id,$data)
+{
+    $this->db->where('id',$id);
+    return $this->db->update('users',$data);
+}
+
+public function get_user($id)
+{
+    $this->db->where('id',$id);
+    return $this->db->get('users')->row();
+}
+
 }

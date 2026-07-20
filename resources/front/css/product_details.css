@@ -83,7 +83,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 }
 
 .add-cart-btn{
-    background: #ff9f00;
+    background: #e76f51;
     color: #fff;
     text-decoration: none;
     padding: 16px 40px;
@@ -93,13 +93,23 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 }
 
 .buy-now-btn{
-    background: #fb641b;
+    background: #f4a261;
     color: #fff;
     text-decoration: none;
     padding: 16px 40px;
     border-radius: 8px;
     font-size: 18px;
     font-weight: bold;
+}
+
+.wish-btn{
+   background: #f6bd60;
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold; 
 }
 
 .add-cart-btn:hover,

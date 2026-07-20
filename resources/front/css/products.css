@@ -1,20 +1,109 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : Jun 22, 2026, 3:00:17 AM
-    Author     : -
-*/
+/*=========================================
+SHOP TOOLBAR
+=========================================*/
 
+.shop-toolbar{
+    width:95%;
+    margin:20px auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
 
+/* Search */
+
+.shop-search{
+    flex:1;
+    min-width:0;
+}
+.shop-search form{
+    display:flex;
+    align-items:center;
+    width: 100%;
+}
+
+.shop-search input{
+    flex:1;
+    height:56px;
+    padding:0 20px;
+    border:2px solid #d7d7d7;
+    border-right:none;
+    border-radius:35px 0 0 35px;
+    font-size:18px;
+    outline:none;
+}
+
+.shop-search button{
+    width:90px;
+    height:56px;
+    border:none;
+    background:#b86ab5;
+    color:#fff;
+    border-radius:0 35px 35px 0;
+    cursor:pointer;
+    font-size:22px;
+}
+
+.shop-search button:hover{
+    background:#8d4589;
+}
+/* Right Buttons */
+
+.shop-icons{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    height:56px;
+}
+
+.shop-icons a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:56px;
+    min-width:140px;
+    padding:0 25px;
+    border-radius:35px;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+    box-sizing:border-box;
+}
+
+.cart-btn{
+    background:#b86ab5;
+    color:#fff;
+    border:none;
+    height: 56px;
+}
+
+.account-btn{
+    background:#b86ab5;
+    color:#fff;
+    border:none;
+    height: 56px;
+}
+
+.cart-btn:hover,
+.account-btn:hover{
+
+    background:#8d4589;
+
+    color:#fff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 12px rgba(0,0,0,.15);
+}
 /* ===========================
    PRODUCTS BANNER
 =========================== */
 
 .products-banner{
 
-    margin-top:75px;
+    margin-top:30px;
 
     height:180px;
 
@@ -41,7 +130,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 .products-banner h1{
 
     color:white;
-
     font-size:42px;
 
     margin-bottom:10px;
@@ -230,3 +318,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     margin: 8px 0;
 }
 
+.products-wrapper{
+    margin-top: 120px;
+}

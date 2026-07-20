@@ -22,15 +22,46 @@
 
             <div class="product-buttons">
 
-                <a href="#" class="add-cart-btn">
-                    Add to Cart
-                </a>
+    <!-- Add to Cart -->
+    <form action="<?php echo base_url('index.php/home/add_to_cart'); ?>" method="post">
 
-                <a href="#" class="buy-now-btn">
-                    Buy Now
-                </a>
+    <input type="hidden"
+           name="product_id"
+           value="<?php echo $product->id; ?>">
 
-            </div>
+    <button type="submit" class="add-cart-btn">
+        Add to Cart
+    </button>
+
+</form>
+
+    <!-- Buy Now -->
+    <form action="<?php echo base_url('index.php/home/buy_now'); ?>" method="post">
+
+        <input type="hidden"
+               name="product_id"
+               value="<?php echo $product->id; ?>">
+
+        <button type="submit" class="buy-now-btn">
+            Buy Now
+        </button>
+
+    </form>
+
+    <!-- Wishlist -->
+    <form action="<?php echo base_url('index.php/home/add_to_wishlist'); ?>" method="post">
+
+        <input type="hidden"
+               name="product_id"
+               value="<?php echo $product->id; ?>">
+
+        <button type="submit" class="wish-btn">
+            Wishlist
+        </button>
+
+    </form>
+
+</div>
             
             
             <div class="product-info-box">

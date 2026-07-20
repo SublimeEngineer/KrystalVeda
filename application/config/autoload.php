@@ -58,7 +58,7 @@ $autoload['packages'] = array();
 |
 |	$autoload['libraries'] = array('user_agent' => 'ua');
 */
-$autoload['libraries'] = array('Person', 'Student','database');
+$autoload['libraries'] = array( 'Person','Student','database','session');
 
 /*
 | -------------------------------------------------------------------

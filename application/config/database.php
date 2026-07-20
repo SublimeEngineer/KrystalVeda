@@ -75,7 +75,8 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => '127.0.0.1:3307',
+	'hostname' => '127.0.0.1',
+        'port' => 3307,
 	'username' => 'root',
 	'password' => '',
 	'database' => 'ankita_crystaldb',

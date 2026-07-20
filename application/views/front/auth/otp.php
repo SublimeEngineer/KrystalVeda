@@ -5,7 +5,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
  */
 
-
+if($auth_type === 'otp') {
 echo '<div class="otp-container">'
 
 . '<h1>Verify OTP</h1>'
@@ -20,4 +20,4 @@ echo '<div class="otp-container">'
 . '</form>'
 
 . '</div>';
-
+}
