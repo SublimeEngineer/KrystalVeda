@@ -1,0 +1,62 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Jun 2, 2026, 5:27:04 AM
+    Author     : -
+*/
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);    
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img{
+    width: 50px;
+    height: 50px;
+}
+
+.title{
+    margin: 0;
+    color: #D9A441;
+    font-size: 28px;
+}
+
+.menu{
+    display: flex;
+    gap: 20px;
+}
+
+.menu a{
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    margin: 0;
+}
+
+.consult-btn{
+    background:purple;
+    color: white;
+    border-radius:30px;
+    padding:12px;
+}
+
+
+
