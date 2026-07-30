@@ -1,93 +1,260 @@
 <?php
-
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
 ?>
 
-<h2 class="cart-title">My Cart</h2>
+<div class="cart-section">
 
-<?php
+    <h2 class="cart-title">My Cart</h2>
 
-if(empty($cart))
-{
+    <?php
 
-    echo '
-
-    <div class="empty-cart">
-
-        <h3>Your cart is empty.</h3>
-
-        <p>Add products to your cart.</p>
-
-    </div>
-
-    ';
-
-}
-else
-{
-
-    echo '<div class="cart-grid">';
-
-    foreach($cart as $product)
+    if(empty($cart))
     {
-
         echo '
 
-        <div class="cart-card">
+        <div class="empty-cart">
 
-            <a href="'.base_url('index.php/home/remove_cart/'.$product->cart_id).'" class="cart-remove">
-                ✕
-            </a>
+            <h3>Your cart is empty.</h3>
 
-            <div class="cart-image">
+            <p>Add products to your cart.</p>
 
-                <img src="'.base_url('uploads/products/'.$product->image).'">
+        </div>
+
+        ';
+    }
+    else
+    {
+    ?>
+
+        <!-- CART TABLE -->
+
+        <table class="cart-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            <?php
+
+            $grand_total = 0;
+
+            foreach($cart as $product)
+            {
+
+                $item_total = $product->price * $product->quantity;
+
+                $grand_total += $item_total;
+
+            ?>
+
+                <tr>
+
+                    <!-- PRODUCT -->
+
+                    <td>
+
+                        <div class="cart-product">
+
+                            <div class="cart-product-image">
+
+                                <img src="<?php echo base_url('uploads/products/'.$product->image); ?>">
+
+                            </div>
+
+
+                            <div class="cart-product-details">
+
+                                <div class="cart-product-name">
+
+                                    <?php echo $product->name; ?>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- PRICE -->
+
+                    <td class="cart-price">
+
+                        ₹<?php echo number_format($product->price, 2); ?>
+
+                    </td>
+
+
+                    <!-- QUANTITY -->
+
+                    <td>
+
+                        <div class="cart-quantity">
+
+                            <!-- MINUS BUTTON -->
+
+                            <button type="button"
+                                    class="qty-btn minus"
+                                    data-cart="<?php echo $product->cart_id; ?>">
+
+                                −
+
+                            </button>
+
+
+                            <!-- QUANTITY -->
+
+                            <span class="qty-value"
+                                  id="qty-<?php echo $product->cart_id; ?>">
+
+                                <?php echo $product->quantity; ?>
+
+                            </span>
+
+
+                            <!-- PLUS BUTTON -->
+
+                            <button type="button"
+                                    class="qty-btn plus"
+                                    data-cart="<?php echo $product->cart_id; ?>">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- ITEM TOTAL -->
+
+                    <td class="cart-total"
+                        id="total-<?php echo $product->cart_id; ?>">
+
+                        ₹<?php echo number_format($item_total, 2); ?>
+
+                    </td>
+
+
+                    <!-- REMOVE -->
+
+                    <td>
+
+                        <a href="<?php echo base_url('index.php/home/remove_cart/'.$product->cart_id); ?>"
+                           class="cart-remove">
+
+                            ×
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <?php
+            }
+
+            ?>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- CART ACTIONS -->
+
+        <div class="cart-actions">
+
+            <div class="promo-code">
+
+                <input type="text"
+                       placeholder="Promo Code Here">
+
+                <button type="button">
+
+                    Apply
+
+                </button>
 
             </div>
 
-            <div class="cart-content">
+        </div>
 
-                <h3>'.$product->name.'</h3>
 
-                <div class="cart-price">
+        <!-- CART TOTALS -->
 
-                    ₹'.$product->price.'
+        <div class="cart-bottom">
+
+            <div></div>
+
+
+            <div class="cart-totals">
+
+                <div class="cart-totals-title">
+
+                    Cart Totals
 
                 </div>
 
-                <div class="quantity-box">
 
-    <button type="button"
-            class="qty-btn minus"
-            data-cart="'.$product->cart_id.'">
-        -
-    </button>
+                <!-- SUBTOTAL -->
 
-    <span class="qty-value"
-          id="qty-'.$product->cart_id.'">
+                <div class="cart-total-row">
 
-        '.$product->quantity.'
+                    <span>
 
-    </span>
+                        Subtotal
 
-    <button type="button"
-            class="qty-btn plus"
-            data-cart="'.$product->cart_id.'">
-        +
-    </button>
+                    </span>
 
-</div>
+                    <strong id="cart-subtotal">
 
-            </div>
+                        ₹<?php echo number_format($grand_total, 2); ?>
 
-            <div class="cart-footer">
+                    </strong>
 
-                <a href="'.base_url('index.php/home/product_details/'.$product->product_id).'" class="cart-view">
+                </div>
 
-                    View Product
+
+                <!-- TOTAL -->
+
+                <div class="cart-total-row">
+
+                    <strong>
+
+                        Total
+
+                    </strong>
+
+                    <strong id="cart-grand-total">
+
+                        ₹<?php echo number_format($grand_total, 2); ?>
+
+                    </strong>
+
+                </div>
+
+
+                <!-- CHECKOUT -->
+
+                <a href="<?php echo base_url('index.php/home/checkout'); ?>"
+                   class="checkout-btn">
+
+                    Proceed to Checkout
 
                 </a>
 
@@ -95,32 +262,46 @@ else
 
         </div>
 
-        ';
-
+    <?php
     }
 
-    echo '</div>';
+    ?>
 
-}
+</div>
 
-?>
 
+<!-- =========================================
+     QUANTITY UPDATE JAVASCRIPT
+========================================= -->
 <script>
 
 document.querySelectorAll(".qty-btn").forEach(function(button){
 
-    button.addEventListener("click",function(){
+    button.addEventListener("click", function(event){
 
-        var cart_id=this.dataset.cart;
+        event.preventDefault();
 
-        var action=this.classList.contains("plus")
-                    ?"plus":"minus";
+        // Prevent multiple requests from one click
+        if(this.disabled)
+        {
+            return;
+        }
 
-        var xhr=new XMLHttpRequest();
+        this.disabled = true;
+
+        var button = this;
+
+        var cart_id = this.getAttribute("data-cart");
+
+        var action = this.classList.contains("plus")
+                    ? "plus"
+                    : "minus";
+
+        var xhr = new XMLHttpRequest();
 
         xhr.open(
             "POST",
-            "<?php echo base_url('index.php/home/update_cart_quantity');?>",
+            "<?php echo base_url('index.php/home/update_cart_quantity'); ?>",
             true
         );
 
@@ -129,18 +310,54 @@ document.querySelectorAll(".qty-btn").forEach(function(button){
             "application/x-www-form-urlencoded"
         );
 
-        xhr.onload=function(){
+        xhr.onload = function(){
 
-            if(this.status==200)
+            button.disabled = false;
+
+            if(xhr.status == 200)
             {
-                document.getElementById("qty-"+cart_id).innerHTML=this.responseText;
+
+                var response = xhr.responseText.trim();
+
+                console.log("Response:", response);
+
+                if(response != "error")
+                {
+
+                    var newQuantity = parseInt(response);
+
+                    document.getElementById(
+                        "qty-" + cart_id
+                    ).innerHTML = newQuantity;
+
+                }
+                else
+                {
+                    alert("Unable to update cart quantity.");
+                }
+
+            }
+            else
+            {
+                button.disabled = false;
+
+                alert("Unable to update cart quantity.");
             }
 
         };
 
+        xhr.onerror = function(){
+
+            button.disabled = false;
+
+            alert("Unable to connect to server.");
+
+        };
+
+
         xhr.send(
-            "cart_id="+cart_id+
-            "&action="+action
+            "cart_id=" + encodeURIComponent(cart_id) +
+            "&action=" + encodeURIComponent(action)
         );
 
     });

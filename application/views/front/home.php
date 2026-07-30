@@ -8,7 +8,7 @@
 <html>
     <head>
         
-        <?php
+        <?php 
         
         
     include_once 'includes/top/'.$top;

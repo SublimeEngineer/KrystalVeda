@@ -1,49 +1,54 @@
-<?php
+<div class="profile-wrapper">
+    <div class="profile-title">
 
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
+Edit Profile
+    </div>
+    <div class="profile-box"> 
 
-?>
+        
 
-<div class="welcome-box">
+        <form class="profile-form"
+              action="<?php echo base_url('index.php/home/update_profile'); ?>"
+              method="post">
 
-    <h1>Edit Profile</h1>
+            <input type="text"
+                   name="name"
+                   value="<?php echo isset($profile->name) ? htmlspecialchars($profile->name) : ''; ?>"
+                   placeholder="Full Name"
+                   required>
 
-<form action="<?php echo base_url('index.php/home/update_profile'); ?>" method="post">
-        <input type="text"
-       name="name"
-       value="<?php echo $profile->name;?>"
-       placeholder="Full Name">
+            <input type="text"
+                   name="mobile"
+                   value="<?php echo isset($profile->mobile) ? htmlspecialchars($profile->mobile) : ''; ?>"
+                   placeholder="Mobile Number"
+                   required>
 
-        <input type="text"
-       name="mobile"
-       value="<?php echo $profile->mobile;?>"
-       placeholder="Mobile Number">
+            <input type="text"
+                   name="gender"
+                   value="<?php echo isset($profile->gender) ? htmlspecialchars($profile->gender) : ''; ?>"
+                   placeholder="Gender">
 
-<input type="text"
-       name="gender"
-       value="<?php echo $profile->gender;?>"
-       placeholder="Gender">
+            <input type="text"
+                   name="address"
+                   value="<?php echo isset($profile->address) ? htmlspecialchars($profile->address) : ''; ?>"
+                   placeholder="Address">
 
-<input type="text"
-       name="address"
-       value="<?php echo $profile->address;?>"
-       placeholder="Address">
+            <input type="text"
+                   name="city"
+                   value="<?php echo isset($profile->city) ? htmlspecialchars($profile->city) : ''; ?>"
+                   placeholder="City">
 
-<input type="text"
-       name="city"
-       value="<?php echo $profile->city;?>"
-       placeholder="City">
+            <input type="text"
+                   name="pincode"
+                   value="<?php echo isset($profile->pincode) ? htmlspecialchars($profile->pincode) : ''; ?>"
+                   placeholder="Pincode">
 
-<input type="text"
-       name="pincode"
-       value="<?php echo $profile->pincode;?>"
-       placeholder="Pincode">
+            <button type="submit">
+                Update Profile
+            </button>
 
-        <button type="submit">Update Profile</button>
+        </form>
 
-    </form>
+    </div>
 
 </div>

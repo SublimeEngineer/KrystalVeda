@@ -1,10 +1,5 @@
 <?php
 
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
-
 echo '<div class="header">'
 
     . '<div class="logo">'
@@ -19,9 +14,21 @@ echo '<div class="header">'
     . '<a href="' . base_url() . 'index.php/home/index#whyus-sect">Why Us</a>'
     . '<a href="' . base_url() . 'index.php/home/index#story-sect">Stories</a>'
     . '<a href="' . base_url() . 'index.php/home/index#book-sect">Book</a>'
-    . '</div>'
-    . '<a href="'.base_url().'index.php/home/register"
-           class="consult-btn">
-           Log In / Sign Up
-    </a>'
     . '</div>';
+
+echo '<a href="'.base_url().'index.php/home/profile"
+       class="consult-btn">';
+
+if($this->session->userdata('user_id'))
+{
+    echo 'Hi,';
+    echo    $this->session->userdata('name');
+}
+else
+{
+    echo 'Log In / Sign Up';
+}
+
+echo '</a>';
+
+echo '</div>';

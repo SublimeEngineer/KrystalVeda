@@ -42,8 +42,9 @@ echo '<div class="auth-container">'
 
             .'<input type="password" name="password" placeholder="Password" required>'
 
-            .'<a href="#" class="forgot">Forgot Password?</a>'
-
+            .'<a href="'.base_url().'index.php/home/forgot_password" class="forgot-password">
+    Forgot Password?
+</a>'
             .'<button type="submit">Login</button>'
 
         .'</form>'

@@ -38,7 +38,7 @@ SHOP TOOLBAR
     width:90px;
     height:56px;
     border:none;
-    background:#b86ab5;
+    background:purple;
     color:#fff;
     border-radius:0 35px 35px 0;
     cursor:pointer;
@@ -73,14 +73,14 @@ SHOP TOOLBAR
 }
 
 .cart-btn{
-    background:#b86ab5;
+    background:purple;
     color:#fff;
     border:none;
     height: 56px;
 }
 
 .account-btn{
-    background:#b86ab5;
+    background:purple;
     color:#fff;
     border:none;
     height: 56px;
@@ -169,7 +169,7 @@ SHOP TOOLBAR
 .products-sidebar h3{
     font-size:24px;
     margin-bottom:25px;
-    color:#6d28d9;
+    color:purple;
 }
 
 .products-sidebar ul{
@@ -193,7 +193,7 @@ SHOP TOOLBAR
 
 .products-sidebar a:hover{
     background:#f2ebff;
-    color:#6d28d9;
+    color:purple;
 }
 
 
@@ -263,20 +263,20 @@ SHOP TOOLBAR
     border:1px solid #ddd;
     border-radius:10px;
     background:#fff;
-    color:#6d28d9;
+    color:purple;
     text-decoration:none;
     transition:.3s;
 }
 
 .pagination a:hover{
-    background:#6d28d9;
+    background:purple;
     color:#fff;
 }
 
 .pagination .active{
-    background:#6d28d9;
+    background:purple;
     color:#fff;
-    border-color:#6d28d9;
+    border-color:purple;
 }
 
 .read-more-link{

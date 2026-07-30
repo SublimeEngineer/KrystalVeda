@@ -194,5 +194,39 @@ public function get_user($id)
     $this->db->where('id',$id);
     return $this->db->get('users')->row();
 }
+//
+//public function get_user($id)
+//{
+//    $this->db->where('id',$id);
+//
+//    return $this->db->get('users')->row();
+//}
+
+public function update_password($id,$password)
+{
+    $this->db->where('id',$id);
+
+    return $this->db->update('users',array(
+
+        'password'=>$password
+
+    ));
+}
+
+public function update_pass($email,$password){
+    $this->db->where('email',$email);
+    return $this->db->update(
+            'users',
+            array(
+                'password' => $password
+            )
+    );
+}
+public function remove_all_wishlist($user_id)
+{
+    $this->db
+         ->where('user_id', $user_id)
+         ->delete('wishlist');
+}                                                               
 
 }
